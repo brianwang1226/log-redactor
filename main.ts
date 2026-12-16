@@ -10,6 +10,7 @@
 // keys first, so a key inside an email-like string is masked as a key.
 // Cards last: their digit groups must not be eaten by the email pattern,
 // and the card pattern's word boundaries keep longer digit runs intact.
+// One pass per pattern, no splitting: the whole log stays one string.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const KEYS = /(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g;
