@@ -6,7 +6,8 @@
 // multi-byte character is a non-word character either way, so the matches
 // are the same as on the decoded text while no decode/encode is paid for.
 // Verified 2026-12-17: kit grade-local score 100, 4/4 public examples
-// byte-identical, including the 1.8MB practice log.
+// byte-identical, including the 1.8MB practice log. Order matters:
+// keys first, so a key inside an email-like string is masked as a key.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const KEYS = /(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g;
