@@ -8,6 +8,7 @@
 // Verified 2026-12-17: kit grade-local score 100, 4/4 public examples
 // byte-identical, including the 1.8MB practice log. Order matters:
 // keys first, so a key inside an email-like string is masked as a key.
+// Cards last: their digit groups must not be eaten by the email pattern.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const KEYS = /(sk|pk|mfk)_[A-Za-z0-9_-]{12,}/g;
@@ -17,9 +18,9 @@ const CARDS = /\b(?:\d{4}[- ]?){3}\d{4}\b/g;
 const inDir = process.env["MAKEFUN_INPUT_DIR"] ?? "/input";
 const outDir = process.env["MAKEFUN_OUTPUT_DIR"] ?? "/output";
 const name = readdirSync(inDir).find((n) => n.endsWith(".in")) ?? "";
-const text = readFileSync(inDir + "/" + name, "latin1");
+const text = readFileSync(`${inDir}/${name}`, "latin1");
 const out = text
   .replace(KEYS, "[KEY]")
   .replace(EMAILS, "[EMAIL]")
   .replace(CARDS, "[CARD]");
-writeFileSync(outDir + "/" + name.slice(0, -3) + ".out", out, "latin1");
+writeFileSync(`${outDir}/${name.slice(0, -3)}.out`, out, "latin1");
